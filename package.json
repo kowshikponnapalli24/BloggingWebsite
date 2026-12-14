@@ -1,0 +1,25 @@
+{
+    "name": "blog-platform-django-react",
+    "version": "1.0.0",
+    "description": "Blog Platform (Reactjs + Django)",
+    "scripts": {
+        "client": "cd frontend && npm start",
+        "server": "cd backend && bash -c 'source venv/bin/activate && python manage.py migrate && python manage.py flush --no-input && python manage.py seed_data && python manage.py runserver 0.0.0.0:8000'",
+        "install": "bash setup.sh",
+        "start": "concurrently \"npm run server\" \"npm run client\"",
+        "test": "npm run test:backend",
+        "test:backend": "cd backend && node run_graded.mjs --runner \". venv/bin/activate ; DJANGO_SETTINGS_MODULE=blog_backend.settings pytest blog/tests.py -v --junitxml=../output/.raw.xml\" --raw ../output/.raw.xml --out ../output/PostCreation.xml --deadline 600 --testfile blog/tests.py"
+    },
+    "keywords": [
+        "blog",
+        "platform",
+        "reactjs",
+        "django"
+    ],
+    "author": "Blog Platform Team",
+    "license": "ISC",
+    "dependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
+

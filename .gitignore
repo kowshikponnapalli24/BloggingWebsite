@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+db.sqlite3
+.env
+
+# React
+node_modules/
+build/
+
+# Django uploads
+media/

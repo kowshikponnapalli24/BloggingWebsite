@@ -1,0 +1,16 @@
+from django.conf import settings
+from django.db import migrations, models
+import django.db.models.deletion
+import uuid
+
+class Migration(migrations.Migration):
+    dependencies=[('blog','0002_alter_user_password')]
+    operations=[
+        migrations.AddField(model_name='user',name='avatar',field=models.ImageField(blank=True,null=True,upload_to='avatars/')),
+        migrations.AddField(model_name='user',name='website',field=models.URLField(blank=True)),
+        migrations.CreateModel(name='Like',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('created_at',models.DateTimeField(auto_now_add=True)),('post',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='likes',to='blog.post')),('user',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='likes',to=settings.AUTH_USER_MODEL))],options={'constraints':[models.UniqueConstraint(fields=('post','user'),name='unique_post_like')]}),
+        migrations.CreateModel(name='Comment',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('content',models.TextField(max_length=3000)),('created_at',models.DateTimeField(auto_now_add=True)),('updated_at',models.DateTimeField(auto_now=True)),('author',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='comments',to=settings.AUTH_USER_MODEL)),('post',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='comments',to='blog.post'))]),
+        migrations.CreateModel(name='Follow',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('created_at',models.DateTimeField(auto_now_add=True)),('follower',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='following',to=settings.AUTH_USER_MODEL)),('following',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='followers',to=settings.AUTH_USER_MODEL))],options={'constraints':[models.UniqueConstraint(fields=('follower','following'),name='unique_follow')]}),
+        migrations.CreateModel(name='Notification',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('kind',models.CharField(max_length=20)),('message',models.CharField(max_length=255)),('read',models.BooleanField(default=False)),('created_at',models.DateTimeField(auto_now_add=True)),('actor',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='actions',to=settings.AUTH_USER_MODEL)),('post',models.ForeignKey(blank=True,null=True,on_delete=django.db.models.deletion.CASCADE,to='blog.post')),('recipient',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,related_name='notifications',to=settings.AUTH_USER_MODEL))],options={'ordering':['-created_at']}),
+        migrations.CreateModel(name='PasswordReset',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('token',models.UUIDField(default=uuid.uuid4,unique=True)),('expires_at',models.DateTimeField()),('used',models.BooleanField(default=False)),('user',models.ForeignKey(on_delete=django.db.models.deletion.CASCADE,to=settings.AUTH_USER_MODEL))]),
+    ]
